@@ -9,7 +9,17 @@ inoltre pin/versione CP4, wrapper/payload allowlist, firewall `DOCKER-USER`,
 read-only Check, gate sui servizi con input mancanti e `docker compose config`
 con soli placeholder.
 
-Pipeline futura:
+Dalla radice del repository, con Python 3 e PyYAML installato:
+
+```bash
+bash -n iac/linux/bootstrap.sh
+python3 iac/validation/preflight
+python3 iac/service-control/validate.py
+```
+
+Gli stessi comandi sono definiti nella CI. Il controllo Compose valida la configurazione senza avviare container; se Docker CLI non è disponibile, il preflight lo segnala come non eseguito. Questi controlli non convalidano il rebuild live.
+
+Pipeline di accettazione prevista:
 
 ```text
 preflight -> VM definitions -> OS bootstrap -> Ansible syntax/check
