@@ -1,5 +1,17 @@
 # PowerSeven
 
+PowerSeven è un laboratorio SOC sviluppato in team su tre VM Azure. Integra accesso remoto via WireGuard, identità centralizzata con Active Directory e monitoraggio con Wazuh. Il repository documenta il laboratorio e il lavoro in corso per ricrearlo in locale su VMware.
+
+[Inizia dal rebuild locale](docs/LOCAL-REBUILD.md) · [Esplora la topologia Azure](#architettura)
+
+## Stato del progetto
+
+- **Laboratorio Azure:** architettura di riferimento documentata sotto, non una demo pubblica.
+- **Ricostruzione VMware:** la guida registra prove live dei checkpoint Linux CP1–CP4 e del bootstrap AD/DNS Windows. CP5 (base PostgreSQL e MariaDB) è implementato ma non risulta ancora provato dal vivo; la ricostruzione completa di desktop e applicazioni è ancora incompleta.
+- **Contributo di Giorgio:** [automazione della base Docker](https://github.com/joxDev12/PowerSeven/commit/2862b1ef97533c50b69173a3c1584e6c20bfea52) e [implementazione del checkpoint database](https://github.com/joxDev12/PowerSeven/commit/6a552a58a8fe4a950e493e616df60f57122c27c4), all'interno del progetto di gruppo.
+
+Per verifiche senza VM o provisioning, vedi [i controlli locali](iac/validation/README.md).
+
 ## Partecipanti
 
 | Nome e cognome | Ruolo |
@@ -13,11 +25,9 @@
 | Anna Gloria Buchynska | Sistemista / Programmatore |
 | **Simone Iengo** | **Tutor di progetto** |
 
-PowerSeven è un laboratorio SOC distribuito su tre VM Azure collegate tramite una rete privata WireGuard. L'ambiente integra accesso remoto centralizzato, Active Directory, DNS, monitoraggio Wazuh, reverse proxy, servizi web, database e una piattaforma Pterodactyl.
-
-L'obiettivo del progetto è fornire un'infrastruttura compatta ma completa per amministrazione di sistemi, networking, identity management, monitoraggio e gestione di servizi Linux/Windows in un unico ambiente.
-
 ## Architettura
+
+Questa sezione descrive il laboratorio Azure di riferimento, non la configurazione VMware in corso.
 
 La rete operativa WireGuard usa il segmento `10.10.10.0/24` con `soc-server` come hub centrale. I client autorizzati entrano nella VPN tramite UDP `51820` e da lì raggiungono le tre VM e i servizi interni.
 
@@ -33,7 +43,7 @@ La vista principale mostra i percorsi di accesso, identità, DNS, applicazioni, 
 
 [![PowerSeven — mappa end-to-end](diagrams/powerseven-end-to-end.visual-check.1440x900.light.png)](diagrams/powerseven-end-to-end.html)
 
-> Clicca sull'immagine per aprire il diagramma interattivo completo.
+> GitHub mostra l’anteprima PNG. Per la vista interattiva, clona il repository e apri il file HTML in locale.
 
 ## Rete e accesso
 
@@ -201,4 +211,4 @@ PowerSeven/
 
 ## Sicurezza
 
-La repository contiene esclusivamente documentazione e rappresentazioni dell'architettura. Password, token, chiavi private, file `.env` e altri segreti non devono essere versionati.
+Il repository contiene documentazione, inventari, template, script di bootstrap e validatori. Password, token, chiavi private e file `.env` locali non devono essere versionati.

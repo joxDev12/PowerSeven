@@ -1,7 +1,6 @@
 # Modello IaC locale PowerSeven
 
-Questo catalogo è solo dichiarativo. Non crea VM, non installa pacchetti e non
-contiene segreti. La fonte primaria è [`../graph/powerseven.graph.json`](../graph/powerseven.graph.json);
+Il catalogo di inventario è dichiarativo; la directory include anche script di bootstrap eseguibili. I validatori read-only non creano VM né installano pacchetti. La fonte primaria dell’inventario è [`../graph/powerseven.graph.json`](../graph/powerseven.graph.json);
 i file YAML sono la proiezione operativa usabile in futuro da bootstrap,
 Ansible, PowerShell e test di accettazione.
 
@@ -59,9 +58,7 @@ APPLICATION DEPLOYMENT  docker/ + ansible/
 VALIDATION              validation/
 ```
 
-Questa passata crea contratti e template. Nessun renderer, playbook o script di
-provisioning viene eseguito automaticamente. `iac/service-control/validate.py`
-è eseguibile localmente e non contatta host remoti.
+Nessuno script di provisioning parte automaticamente. Il [preflight](validation/README.md) e `service-control/validate.py` sono controlli locali e non contattano host remoti.
 
 ## Regole
 
@@ -74,5 +71,4 @@ provisioning viene eseguito automaticamente. `iac/service-control/validate.py`
 
 ## Stato
 
-Il modello descrive il target locale equivalente alle VPS12/VPS13/VPS14.
-Provisioning reale, migrazione dati e installazione tool sono fuori scope.
+Il modello descrive il target locale equivalente alle VPS12/VPS13/VPS14. La [guida al rebuild](../docs/LOCAL-REBUILD.md) distingue i checkpoint provati dal vivo, quelli implementati e le parti ancora manuali o mancanti. La migrazione dei dati Azure resta fuori da questo rebuild.
